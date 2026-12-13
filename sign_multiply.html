@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Знаки Умножения - История математики</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+        
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; color: #ffcc00; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .text-container { background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 30px; font-size: 20px; line-height: 1.7; }
+        .text-container p { margin-bottom: 15px; }
+        .text-container ul { margin-left: 20px; margin-bottom: 15px; }
+        .text-container li { margin-bottom: 10px; }
+        .text-container h2 { color: #ffcc00; font-size: 24px; margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+
+        .scientist-link { color: #ffcc00; text-decoration: none; font-weight: bold; border-bottom: 1px dashed #ffcc00; cursor: help; position: relative; display: inline-block; }
+        .scientist-link:hover { color: #ffffff; border-bottom: 1px solid #ffffff; }
+        .scientist-popup { display: none; position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); width: 260px; background-color: #222; border: 2px solid #b22222; border-radius: 10px; padding: 15px; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,0.8); text-align: left; color: #fff; font-size: 15px; line-height: 1.4; font-weight: normal; }
+        .scientist-link:hover .scientist-popup { display: block; }
+        .scientist-popup img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; border: 1px solid #555; }
+
+        /* --- Стиль для иллюстрации --- */
+        .article-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #b22222;
+        }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html" class="active">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <a href="concepts_signs.html" class="back-btn">← Назад к знакам</a>
+        <h1>Знаки умножения (· и ×)</h1>
+        <div class="text-container">
+            <p>В европейской математике долгое время обходились без специального знака. Умножение записывали словами — например, использовали латинское слово multiplicatio. В XVI веке некоторые математики стали брать для этого начальную букву — М (например, у Михаэля Штифеля в 1545 г. или у Симона Стевина в 1585 г.).</p>
+            
+            <p>Перелом наступил в 1631 году, когда английский математик 
+                <a href="bio_otred.html" class="scientist-link">
+                    Уильям Отред
+                    <span class="scientist-popup">
+                        <img src="otred.jpg" alt="Отред" onerror="this.style.display='none'">
+                        <strong>Уильям Отред</strong><br>
+                        Английский математик и священник (1575–1660). Сыграл важную роль в развитии математической символики. В 1622 году создал логарифмическую линейку...
+                    </span>
+                </a> 
+                ввёл в употребление косой крестик (×). Это и был первый шаг к тому знаку умножения, которым мы пользуемся сейчас.
+            </p>
+            
+            <p>Позже, в конце XVII века, Готфрид Лейбниц предложил заменить крестик на точку (·). Он сделал это, чтобы не путать знак умножения с переменной x. Кстати, идея использовать точку встречалась и раньше — например, у Региомонтана (Иоганна Мюллера) в XV веке и у Томаса Хэрриота (1560–1621).</p>
+
+            <h2>Как умножали числа в остальном мире?</h2>
+            
+            <p><strong>Египтяне не вводили специального символа.</strong> Они заменяли умножение на последовательное удвоение (метод дупляции) с последующим сложением подходящих результатов. Например, чтобы умножить 34 на 5, они раскладывали 5 как 2 + 2 + 1, дважды удваивали 34 (получая 68 и 136), а затем складывали 136 и 34.</p>
+            
+            <!-- Иллюстрация с египетским способом умножения -->
+            <img src="egypt_multiply.png" alt="Египетский способ умножения" class="article-image" onerror="this.style.display='none'">
+
+            <p><strong>В Древнем Вавилоне тоже не было знака действия.</strong> Для практических расчётов вавилоняне активно использовали специальные таблицы. Из-за шестидесятеричной системы счисления таблица умножения получалась огромной (60×60), поэтому её заучивание было сложной задачей. Кроме таблиц умножения, применялись таблицы обратных величин: деление заменяли умножением на обратное число.</p>
+            
+            <p><strong>В Китае позиционная десятичная система</strong> и алгоритмы арифметики сформировались к началу нашей эры. Для расчётов использовали счётную доску суаньпань. Умножение выполняли, начиная со старших разрядов, по схеме, близкой к современному умножению в столбик. В письменных источниках (например, в трактате «Математика в девяти книгах») правила описывались словесно. Кстати, в Китае также существовала десятичная таблица умножения («Цзю-цзю-гэ»), которую заучивали нараспев.</p>
+        </div>
+    </div>
+</body>
+</html>

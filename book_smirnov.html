@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смирнов - Задачник по истории науки</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { 
+    width: 260px; 
+    background-color: #b22222; 
+    border-top-right-radius: 40px; 
+    border-bottom-right-radius: 40px; 
+    padding: 30px 20px; 
+    box-sizing: border-box; 
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5); 
+    flex-shrink: 0; 
+    position: sticky; 
+    top: 0; 
+    height: 100vh; 
+    overflow-y: auto;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar h3 { 
+    font-size: 22px; 
+    margin-top: 0; 
+    border-bottom: 2px solid #ffffff; 
+    padding-bottom: 10px; 
+    color: #ffffff; 
+}
+
+.sidebar a { 
+    display: block; 
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 18px; 
+    margin-bottom: 15px; 
+    padding: 8px; 
+    border: 1px solid transparent; 
+    line-height: 1.2; 
+    transition: background-color 0.2s, border-color 0.2s; 
+    border-radius: 10px; 
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar a:hover { 
+    background-color: rgba(255, 255, 255, 0.2); 
+    border: 1px solid #ffffff; 
+}
+
+.sidebar .home-link { 
+    font-weight: bold; 
+    margin-bottom: 30px; 
+    text-decoration: underline; 
+}
+
+.sidebar a.active { 
+    color: #cccccc; 
+    pointer-events: none; 
+    cursor: default; 
+    background-color: rgba(0, 0, 0, 0.2); 
+    border: 1px solid transparent; 
+}
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        .book-container { display: flex; background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 30px; gap: 30px; align-items: flex-start; }
+        .book-photo { width: 300px; border-radius: 15px; border: 3px solid #b22222; background-color: #555; flex-shrink: 0; }
+        .book-text h1 { margin-top: 0; color: #ffcc00; font-size: 32px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; margin-bottom: 20px; }
+        .book-text p { font-size: 20px; line-height: 1.7; margin-bottom: 15px; }
+        .book-text ul { font-size: 20px; line-height: 1.7; margin-left: 20px; margin-bottom: 15px; }
+        .book-text li { margin-bottom: 8px; }
+        .author-info { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); }
+        
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .book-container { flex-direction: column; align-items: center; } 
+            .book-photo { width: 100%; max-width: 300px; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html" class="active">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <a href="bibliography.html" class="back-btn">← Назад к списку литературы</a>
+        <div class="book-container">
+            <img src="smirnov_cover.jpg" alt="Обложка книги Смирнова" class="book-photo" onerror="this.style.display='none'">
+            <div class="book-text">
+                <h1>Задачник по истории науки. От Фалеса до Ньютона</h1>
+                
+                <p><strong>Книга адресована школьникам, студентам и учителям</strong> — она помогает связать историю и науку, увидеть, как развивались идеи и как учёные приходили к открытиям. Задачи часто построены так, что нужно не просто вспомнить факт, а понять логику эпохи и ход рассуждений учёных. Книга устроена не как учебник, а именно как задачник — и в этом её главная фишка:</p>
+                
+                <ul>
+                    <li>около 600 задач по истории науки от античности до XVII века;</li>
+                    <li>краткие обзоры развития науки в разные эпохи и у разных народов;</li>
+                    <li>хронология основных событий истории науки и культуры за два тысячелетия;</li>
+                    <li>схемы решений — ко всем задачам, а не только к трудным.</li>
+                </ul>
+                
+                <p><strong>Структура повторяет ход истории: 15 глав-эпох,</strong> например:</p>
+                <ul>
+                    <li>Рождение греческой науки (Фалес и Анаксимандр)</li>
+                    <li>От Пифагора до Анаксагора</li>
+                    <li>Эпоха великих сомнений (Гераклит — Сократ)</li>
+                    <li>Расцвет греческой науки (от Платона до Евклида)</li>
+                    <li>Александрийская эпоха (Аристарх — Гиппарх)</li>
+                    <li>Архимед, Эратосфен, Диофант</li>
+                    <li>Наука в античных империях (Македония, Рим, Китай)</li>
+                    <li>«Тёмные века»</li>
+                    <li>Средневековые державы</li>
+                    <li>Западная Европа в эпоху ученичества (от Герберта до Фибоначчи)</li>
+                    <li>Расцвет средневековой науки (от Гросетеста до Орема)</li>
+                    <li>На пороге Нового времени (XVI век: от Магеллана до Тихо Браге)</li>
+                    <li>Математика и математическая физика в XVII веке</li>
+                    <li>Экспериментальное естествознание (от Галилея до Левенгука)</li>
+                    <li>На стыке философии и науки (от Ферма до Лейбница)</li>
+                </ul>
+                
+                <p>Задачи там разного типа: расчётные (посчитать, как Архимед измерял объём короны), на поиск ошибки в «испорченных» текстах, на реконструкцию хода рассуждений исторических персонажей. Книга также включает отдельные биографические очерки — например, про Пифагора, Архимеда, Плутарха и Роджера Бэкона.</p>
+                
+                <p><strong>Кому и зачем</strong></p>
+                <p>Автор адресует её учителям, студентам и школьникам. На практике она особенно ценна для:</p>
+                <ul>
+                    <li>подготовки к олимпиадам вроде Турнира Ломоносова (продолжение задачника прямо заявляет это в аннотации);</li>
+                    <li>курсов по истории и методологии науки, концепциям современного естествознания;</li>
+                    <li>факультативов и кружков — задачи хорошо работают как «крючки» для обсуждения.</li>
+                </ul>
+                
+                <div class="author-info">
+                    <p><strong>Об авторе</strong></p>
+                    <p>Сергей Георгиевич Смирнов (род. 1945) — математик, педагог, популяризатор науки, составитель задачников и заданий для олимпиад.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

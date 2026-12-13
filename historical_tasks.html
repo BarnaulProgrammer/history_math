@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Исторические задачи</title>
+    <style>
+        body { font-family: 'Arial', 'Helvetica', sans-serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { 
+    width: 260px; 
+    background-color: #b22222; 
+    border-top-right-radius: 40px; 
+    border-bottom-right-radius: 40px; 
+    padding: 30px 20px; 
+    box-sizing: border-box; 
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5); 
+    flex-shrink: 0; 
+    position: sticky; 
+    top: 0; 
+    height: 100vh; 
+    overflow-y: auto;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar h3 { 
+    font-size: 22px; 
+    margin-top: 0; 
+    border-bottom: 2px solid #ffffff; 
+    padding-bottom: 10px; 
+    color: #ffffff; 
+}
+
+.sidebar a { 
+    display: block; 
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 18px; 
+    margin-bottom: 15px; 
+    padding: 8px; 
+    border: 1px solid transparent; 
+    line-height: 1.2; 
+    transition: background-color 0.2s, border-color 0.2s; 
+    border-radius: 10px; 
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar a:hover { 
+    background-color: rgba(255, 255, 255, 0.2); 
+    border: 1px solid #ffffff; 
+}
+
+.sidebar .home-link { 
+    font-weight: bold; 
+    margin-bottom: 30px; 
+    text-decoration: underline; 
+}
+
+.sidebar a.active { 
+    color: #cccccc; 
+    pointer-events: none; 
+    cursor: default; 
+    background-color: rgba(0, 0, 0, 0.2); 
+    border: 1px solid transparent; 
+}
+
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 900px; box-sizing: border-box; }
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .description { font-size: 20px; line-height: 1.6; margin-top: 20px; margin-bottom: 40px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+
+        /* --- Карточки задач --- */
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .task-preview {
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 2px solid #ffffff;
+            border-radius: 20px;
+            padding: 20px 25px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+        .task-preview:hover {
+            transform: translateY(-5px);
+            background-color: rgba(178, 34, 34, 0.8);
+            border-color: #ffcc00;
+        }
+
+        .task-source {
+            font-size: 16px;
+            color: #cccccc;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .task-preview h2 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            color: #ffcc00;
+        }
+
+        .preview-text {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html" class="active">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <h1>Исторические задачи</h1>
+        <div class="description">
+            <p>Этот раздел содержит увлекательные математические задачи, которые люди решали в разные исторические эпохи. Попробуйте свои силы в задачах древнегреческих, индийских, арабских и русских математиков из старинных рукописей.</p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Карточка задачи "Бутылка с пробкой" -->
+            <a href="task_bottle.html" class="task-preview">
+                <div class="task-source">Ефим Войтяховский. «Курс чистой математики» (1811 год)</div>
+                <h2>Бутылка с пробкой</h2>
+                <p class="preview-text">Бутылка с пробкой стоят 12 копеек. Бутылка стоит на 10 копеек дороже, чем пробка. Сколько стоит бутылка и сколько пробка?..</p>
+            </a>
+
+            <!-- Карточка задачи "Бассейн с фонтанами" -->
+            <a href="task_fountains.html" class="task-preview">
+                <div class="task-source">Древняя Греция, Герон Александрийский, I век до н.э.</div>
+                <h2>Бассейн с фонтанами</h2>
+                <p class="preview-text">Бассейн может заполняться через четыре фонтана. Если открыть только первый фонтан, то бассейн заполнится за день, только второй — за два дня, только третий — за три дня, только четвёртый — за четыре дня. За какое время заполнится весь бассейн, если открыть сразу все четыре фонтана?..</p>
+            </a>
+
+            <!-- Карточка задачи "Сокровищница" -->
+            <a href="task_treasure.html" class="task-preview">
+                <div class="task-source">Из Акимского папируса (VI в.)</div>
+                <h2>Сокровищница</h2>
+                <p class="preview-text">Некто взял из сокровищницы 1/13. Из того, что осталось, другой взял 1/17. Оставил же в сокровищнице 192. Мы хотим узнать, сколько было в сокровищнице первоначально...</p>
+            </a>
+
+            <!-- Карточка задачи "Дикая утка и дикий гусь" -->
+            <a href="task_duck_goose.html" class="task-preview">
+                <div class="task-source">Китай, II в. н. э.</div>
+                <h2>Дикая утка и дикий гусь</h2>
+                <p class="preview-text">Дикая утка от южного моря до северного моря летит 7 дней. Дикий гусь от северного моря до южного моря летит 9 дней. Теперь дикая утка и дикий гусь вылетают одновременно. Через сколько дней они встретятся?..</p>
+            </a>
+
+            <!-- Карточка задачи "Выигрыш" -->
+            <a href="task_winnings.html" class="task-preview">
+                <div class="task-source">Из книги «Косс» Адама Ризе (XVI в.)</div>
+                <h2>Выигрыш</h2>
+                <p class="preview-text">Трое выиграли некоторую сумму денег. На долю первого пришло 1/4 от этой суммы, на долю второго — 1/7, а на долю третьего — 17 флоринов. Как велик весь выигрыш?..</p>
+            </a>
+
+            <!-- Карточка задачи "Яблоки в саду" -->
+            <a href="task_apples.html" class="task-preview">
+                <div class="task-source">Задача мудреца из книги «1001 ночь»</div>
+                <h2>Яблоки в саду</h2>
+                <p class="preview-text">Одна женщина отправилась в сад собирать яблоки. Чтобы выйти из сада, ей нужно было пройти через четыре двери, у каждой из которых стоял стражник. Стражнику у первых дверей женщина отдала половину сорванных ею яблок. Дойдя до второго стражника, женщина отдала ему половину оставшихся яблок. Также она поступила с третьим стражником, а когда поделилась яблоками со стражником у четвёртых дверей, то у неё осталось лишь 10 яблок. Сколько яблок она собрала в саду?..</p>
+            </a>
+
+            <!-- Карточка задачи "Слоны у озера" -->
+            <a href="task_elephants.html" class="task-preview">
+                <div class="task-source">Брахмагупта, Индия, около 600 г.</div>
+                <h2>Слоны у озера</h2>
+                <p class="preview-text">Слониха, слонёнок и слон пришли к озеру, чтобы напиться воды. Слон может выпить озеро за 3 ч, слониха — за 5 ч, а слонёнок — за 6 ч. За сколько времени они все выпьют озеро?..</p>
+            </a>
+
+            <!-- Карточка задачи "Стадо пастуха" -->
+            <a href="task_herd.html" class="task-preview">
+                <div class="task-source">Из папируса Ахмеса (Египет, ок. 2000 лет до н.э.)</div>
+                <h2>Стадо пастуха</h2>
+                <p class="preview-text">Приходит пастух с 70 быками. Его спрашивают: «Сколько приводишь ты из своего многочисленного стада?» Пастух отвечает: «Я привожу две трети от трети скота. Сочти, сколько быков в стаде»...</p>
+            </a>
+
+            <!-- Карточка задачи "Чёрное и синее сукно" -->
+            <a href="task_cloth.html" class="task-preview">
+                <div class="task-source">Из рассказа А. П. Чехова «Репетитор»</div>
+                <h2>Чёрное и синее сукно</h2>
+                <p class="preview-text">Купец купил 138 аршин чёрного и синего сукна за 540 р. Спрашивается, сколько аршин купил он того и другого, если синее стоило 5 р. за аршин, а чёрное — 3 р...</p>
+            </a>
+
+            <!-- Карточка задачи "Наследство" -->
+            <a href="task_inheritance.html" class="task-preview">
+                <div class="task-source">Из «Азбуки» Л. Н. Толстого</div>
+                <h2>Наследство</h2>
+                <p class="preview-text">Пять братьев разделили после отца наследство поровну. В наследстве было 3 дома — их взяли старшие 3 брата. А меньшим зато выделили деньги. Каждый из старших заплатил по 800 р. меньшим. Меньшие разделили эти деньги между собой, и тогда у всех братьев стало поровну. Много ли стоили дома?..</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

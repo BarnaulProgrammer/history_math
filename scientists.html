@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Известные учёные - математики</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; 
+            background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; 
+        }
+        
+        .sidebar { 
+            width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; 
+            padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; 
+            position: sticky; top: 0; height: 100vh; overflow-y: auto;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 900px; box-sizing: border-box; }
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .description { font-size: 20px; line-height: 1.6; margin-top: 20px; margin-bottom: 40px; }
+
+        .cards-grid { display: flex; flex-direction: column; gap: 25px; }
+        .scientist-preview { display: flex; flex-direction: row; align-items: center; background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 20px; text-decoration: none; color: #ffffff; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; gap: 25px; }
+        .scientist-preview:hover { transform: translateY(-5px); background-color: rgba(178, 34, 34, 0.8); border-color: #ffcc00; }
+        .scientist-preview img { width: 180px; height: 220px; object-fit: cover; border-radius: 10px; border: 2px solid #b22222; flex-shrink: 0; background-color: #555; }
+        .preview-content { display: flex; flex-direction: column; }
+        .scientist-preview h2 { margin: 0 0 10px 0; font-size: 24px; color: #ffcc00; }
+        .preview-text { font-size: 18px; line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .scientist-preview { flex-direction: column; align-items: flex-start; }
+            .scientist-preview img { width: 100%; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html" class="active">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    
+    <div class="content">
+        <h1>Известные учёные - математики</h1>
+        <div class="description">
+            <p>Нажмите на карточку учёного, чтобы прочитать его полную биографию.</p>
+        </div>
+
+        <div class="cards-grid">
+            <a href="bio_widman.html" class="scientist-preview">
+                <img src="widman.jpg" alt="Иоганн Видман" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Иоганн Видман</h2>
+                    <p class="preview-text">Немецкий математик (ок. 1460 – ок. 1505). Получил известность тем, что первым употребил и опубликовал современные знаки плюса и минуса для операций сложения и вычитания. В 1480-е годы окончил Лейпцигский университет, в котором затем стал преподавателем математики, включая алгебру, что было новшеством для Германии того времени. Его главный труд — «Быстрый и приятный счёт для всех торговцев»...</p>
+                </div>
+            </a>
+
+            <a href="bio_otred.html" class="scientist-preview">
+                <img src="otred.jpg" alt="Уильям Отред" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Уильям Отред</h2>
+                    <p class="preview-text">Английский математик и священник (1575–1660). Сыграл важную роль в развитии математической символики и вычислительных инструментов. В 1622 году создал логарифмическую линейку. Ввел знак умножения в виде косого крестика (×), знак деления в виде косой черты (/), символ параллельности (||), краткие обозначения sin и cos. В книге Clavis Mathematica...</p>
+                </div>
+            </a>
+
+            <a href="bio_pifagor.html" class="scientist-preview">
+                <img src="pifagor.jpg" alt="Пифагор" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Пифагор</h2>
+                    <p class="preview-text">Древнегреческий философ и математик. Основал закрытое сообщество (пифагорейский союз) в городе Кротоне (на юге Италии). Пифагорейцы видели в монаде (единице) первооснову всего сущего. Это привело к тому, что точку стали осмыслять как фундаментальный, неделимый первоэлемент. Именно в пифагорейской школе с помощью пентаграммы демонстрировали несоизмеримость...</p>
+                </div>
+            </a>
+
+            <a href="bio_fibonacci.html" class="scientist-preview">
+                <img src="fibonacci.jpg" alt="Леонардо Пизанский" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Леонардо Пизанский (Фибоначчи)</h2>
+                    <p class="preview-text">Первый крупный математик средневековой Европы (около 1170–1250). Прозвище «Фибоначчи» происходит от фразы filius Bonacci («сын Боначчи»). Учился у арабских учителей в Северной Африке, путешествовал по Египту и Сирии. Его самый известный труд — «Книга абака» (1202 год). В ней он популяризировал индийско-арабскую систему счисления...</p>
+                </div>
+            </a>
+
+            <a href="bio_evklid.html" class="scientist-preview">
+                <img src="evklid.jpg" alt="Евклид" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Евклид</h2>
+                    <p class="preview-text">Древнегреческий математик (ок. 325–265 гг. до н. э.), первый математик Александрийской школы. Был учеником Платона в Афинах. Существует легенда, что на вопрос царя Птолемея, нет ли более короткого пути к изучению геометрии, Евклид ответил: «В геометрии нет царского пути». Главный труд — «Начала», состоящий из 13 книг...</p>
+                </div>
+            </a>
+
+            <a href="bio_ushkevich.html" class="scientist-preview">
+                <img src="ushkevich.jpg" alt="Адольф Юшкевич" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Адольф Павлович Юшкевич</h2>
+                    <p class="preview-text">Крупнейший советский историк математики (1906–1993), доктор физико-математических наук. Окончил МГУ в 1929 году. С 1945 года работал в Институте истории естествознания и техники АН СССР. Глубоко изучал развитие математики в разные эпохи. Вместе с Г. Ф. Рыбкиным основал сборник «Историко-математические исследования»...</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

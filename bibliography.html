@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список литературы по истории математики</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { width: 260px; background-color: #b22222; margin: 0; border-top-right-radius: 40px; border-bottom-right-radius: 40px; padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 900px; box-sizing: border-box; }
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .description { font-size: 20px; line-height: 1.6; margin-top: 20px; margin-bottom: 40px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .book-preview {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 2px solid #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+            gap: 25px;
+        }
+        .book-preview:hover {
+            transform: translateY(-5px);
+            background-color: rgba(178, 34, 34, 0.8);
+            border-color: #ffcc00;
+        }
+
+        .book-preview img {
+            width: 180px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #b22222;
+            flex-shrink: 0;
+            background-color: #555;
+        }
+
+        .preview-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-preview h2 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            color: #ffcc00;
+        }
+
+        .preview-text {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .book-preview { flex-direction: column; align-items: flex-start; }
+            .book-preview img { width: 100%; height: 300px; object-fit: contain; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html" class="active">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <h1>Список литературы по истории математики</h1>
+        <div class="description">
+            <p>Здесь представлен перечень книг, учебных пособий, энциклопедий и научно-популярных изданий, которые будут полезны для более глубокого изучения истории математики. Список удобен для поиска дополнительных материалов к урокам.</p>
+        </div>
+
+        <div class="cards-grid">
+            <a href="book_malygin.html" class="book-preview">
+                <img src="malygin_cover.jpg" alt="Обложка книги Малыгина" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Элементы историзма в преподавании математики в средней школе</h2>
+                    <p class="preview-text">Пособие написано как помощь учителю: цель — показать, как использовать исторический материал при изучении конкретной темы школьной программы. При этом автор специально стремился сделать текст доступным и самим школьникам, так что читать его можно и просто из интереса. Книга разбита на две части. Первая часть — материал, привязанный к урокам: короткие статьи по арифметике, алгебре и геометрии, выстроенные по классам и темам программы...</p>
+                </div>
+            </a>
+
+            <a href="book_gleizer.html" class="book-preview">
+                <img src="gleizer_cover.jpg" alt="Обложка книги Глейзера" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>История математики в школе</h2>
+                    <p class="preview-text">Это пособие для учителей: материал истории математики разбит по темам школьной программы для 4–6 классов и подан в виде коротких «бесед» — автор советовал проводить примерно одну беседу на каждые 6 уроков. Книга состоит из двух частей. Первая часть — история математики к урокам: арифметика и начала алгебры, геометрия по классам (4, 5, 6). Вторая часть — материал для внеклассных занятий и самостоятельного чтения...</p>
+                </div>
+            </a>
+
+            <a href="book_smirnov.html" class="book-preview">
+                <img src="smirnov_cover.jpg" alt="Обложка книги Смирнова" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Задачник по истории науки. От Фалеса до Ньютона</h2>
+                    <p class="preview-text">Книга адресована школьникам, студентам и учителям — она помогает связать историю и науку, увидеть, как развивались идеи и как учёные приходили к открытиям. Задачи часто построены так, что нужно не просто вспомнить факт, а понять логику эпохи и ход рассуждений учёных. Книга устроена не как учебник, а именно как задачник — и в этом её главная фишка: около 600 задач по истории науки от античности до XVII века...</p>
+                </div>
+            </a>
+
+            <a href="book_dorofeev.html" class="book-preview">
+                <img src="dorofeev_cover.jpg" alt="Обложка книги Дорофеева" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>Математика. 5 класс</h2>
+                    <p class="preview-text">Учебник для 5 класса авторов Г. В. Дорофеева, И. Ф. Шарыгина, С. Б. Суворовой и других — часть УМК издательства «Просвещение», разработанного в соответствии с ФГОС основного общего образования. Курс рассчитан на 5 часов математики в неделю (около 170 часов за год). Программа построена так, что арифметические темы идут параллельно с геометрией и элементами статистики...</p>
+                </div>
+            </a>
+
+            <!-- Карточка трёхтомника «История математики» -->
+            <a href="book_history_math.html" class="book-preview">
+                <img src="history_math_cover.jpg" alt="Обложка трёхтомника «История математики»" onerror="this.style.display='none'">
+                <div class="preview-content">
+                    <h2>История математики (в трёх томах, 1970–1972)</h2>
+                    <p class="preview-text">Коллективный фундаментальный труд Института истории естествознания и техники АН СССР. Том 1 — «С древнейших времён до начала Нового времени»: математика Египта и Вавилона, Греции и эллинистических стран, средневековье и Возрождение до конца XVI века; отдельное внимание уделено математике средневекового Востока. Том 2 — «Математика XVII столетия»: эпоха научной революции, развитие арифметики, алгебры, теории чисел, теории вероятностей, геометрии и математического анализа...</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

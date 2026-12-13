@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лента времени - История математики</title>
+    <style>
+        html, body {
+            height: 100%;
+            overflow: hidden; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            font-family: 'Times New Roman', Times, serif; display: flex; color: #ffffff; 
+            background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; 
+        }
+
+        .sidebar { 
+            width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; 
+            padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; 
+            height: 100%; overflow-y: auto; 
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+
+        .content { 
+            flex-grow: 1; 
+            padding: 20px 40px; 
+            max-width: 100%; 
+            box-sizing: border-box; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100%; 
+        }
+        
+        h1 { font-size: 28px; border-bottom: 4px solid #ffffff; padding-bottom: 5px; margin-top: 0; margin-bottom: 10px; flex-shrink: 0; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .description { font-size: 18px; line-height: 1.3; margin: 0 0 10px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); flex-shrink: 0; }
+
+        .timeline-wrapper { position: relative; width: 100%; flex-grow: 1; display: flex; align-items: center; justify-content: center; }
+        .timeline-scroll { display: flex; align-items: center; overflow-x: auto; scroll-behavior: smooth; width: 100%; height: 100%; padding: 20px 0; scrollbar-width: none; -ms-overflow-style: none; }
+        .timeline-scroll::-webkit-scrollbar { display: none; }
+
+        .timeline-track { display: flex; align-items: center; position: relative; padding-left: 20px; height: 500px; }
+        .timeline-inner { display: flex; align-items: center; position: relative; height: 100%; margin-right: 60px; }
+        .timeline-inner::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 100%; height: 12px; background-color: #b22222; border-radius: 6px; z-index: 1; }
+        .timeline-inner::after { content: ''; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 25px solid transparent; border-bottom: 25px solid transparent; border-left: 40px solid #b22222; z-index: 2; }
+
+        .timeline-start-spacer { width: 150px; height: 1px; flex-shrink: 0; }
+        .timeline-spacer { width: 250px; height: 1px; flex-shrink: 0; }
+
+        .timeline-item { position: relative; display: flex; flex-direction: column; align-items: center; width: 250px; flex-shrink: 0; z-index: 10; }
+        .timeline-tick { width: 6px; height: 40px; background-color: #b22222; position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; }
+
+        .event-info { position: absolute; display: flex; flex-direction: column; align-items: center; width: 100%; z-index: 10; }
+        .event-info.top { bottom: 50%; padding-bottom: 10px; }
+        .event-info.bottom { top: 50%; padding-top: 10px; }
+
+        .event-card { background-color: rgba(0, 0, 0, 0.85); border: 2px solid #ffffff; border-radius: 12px; padding: 10px; width: 180px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; text-align: center; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background-color 0.2s; }
+        .event-card:hover { transform: translateY(-3px); border-color: #ffcc00; }
+        .event-card.active { border-color: #ffcc00; background-color: rgba(178, 34, 34, 0.9); }
+
+        .event-card .date { color: #ffcc00; font-weight: bold; font-size: 17px; margin-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+        .event-card .title { font-size: 16px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+        .event-tooltip { display: none; position: absolute; width: 350px; background-color: #222; border: 2px solid #b22222; border-radius: 10px; padding: 15px; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,0.9); text-align: left; color: #fff; font-size: 16px; line-height: 1.5; white-space: normal; word-wrap: break-word; }
+        .event-info.top .event-tooltip { bottom: 100%; margin-bottom: 10px; }
+        .event-info.bottom .event-tooltip { top: 100%; margin-top: 10px; }
+        .event-tooltip strong { color: #ffcc00; display: block; margin-bottom: 5px; font-size: 18px; }
+        .event-tooltip p { margin: 0; }
+        .scientist-link { color: #ffcc00; text-decoration: none; font-weight: bold; border-bottom: 1px dashed #ffcc00; transition: color 0.2s, border-color 0.2s; }
+        .scientist-link:hover { color: #ffffff; border-bottom: 1px solid #ffffff; }
+
+        .timeline-nav { position: fixed; bottom: 20px; right: 30px; display: flex; gap: 10px; z-index: 1000; }
+        .timeline-btn { width: 50px; height: 50px; background-color: #b22222; color: #ffffff; border: 2px solid #ffffff; border-radius: 50%; font-size: 24px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background-color 0.2s, transform 0.1s; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+        .timeline-btn:hover { background-color: #ffffff; color: #b22222; }
+        .timeline-btn:active { transform: scale(0.95); }
+
+        @media (max-width: 768px) { 
+            html, body { height: auto; overflow: auto; }
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; border-radius: 0 0 40px 40px; } 
+            .content { padding: 20px; height: auto; }
+            .timeline-track { height: 600px; } 
+            .timeline-nav { bottom: 20px; right: 20px; }
+            .timeline-spacer { width: 150px; }
+            .timeline-start-spacer { width: 100px; }
+            .event-tooltip { width: 280px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html" class="active">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <h1>Лента времени</h1>
+        <div class="description">
+            <p>Нажмите на табличку, чтобы прочитать подробности. Используйте стрелки для перемещения по ленте.</p>
+        </div>
+
+        <div class="timeline-wrapper">
+            <div class="timeline-scroll" id="timelineScroll">
+                <div class="timeline-track">
+                    <div class="timeline-inner">
+                        <div class="timeline-start-spacer"></div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info top">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">ок. 570–490 гг. до н.э.</div>
+                                    <div class="title">Жизнь Пифагора</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_pifagor.html" class="scientist-link">Пифагор</a></strong>
+                                    <p>Древнегреческий философ и математик. Основал пифагорейский союз, который внес огромный вклад в развитие геометрии и теории чисел.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info bottom">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">ок. 325–265 гг. до н.э.</div>
+                                    <div class="title">Жизнь Евклида</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_evklid.html" class="scientist-link">Евклид</a></strong>
+                                    <p>Древнегреческий математик, автор труда «Начала». Заложил основы аксиоматического метода в геометрии.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info top">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">ок. 1170–1250 гг.</div>
+                                    <div class="title">Жизнь Фибоначчи</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_fibonacci.html" class="scientist-link">Леонардо Пизанский (Фибоначчи)</a></strong>
+                                    <p>Первый крупный математик средневековой Европы. Известен благодаря «Книге абака» и последовательности чисел, названной его именем.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info bottom">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1202 год</div>
+                                    <div class="title">Арабские цифры</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong>«Книга абака»</strong>
+                                    <p><a href="bio_fibonacci.html" class="scientist-link">Фибоначчи</a> публикует труд, который внедряет в европейскую математику арабские цифры, позиционную систему счисления и дробную черту.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info top">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1427 год</div>
+                                    <div class="title">«Ключ арифметики»</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong>Аль-Каши</strong>
+                                    <p>Персидский математик завершает труд «Ключ арифметики», где систематически использует десятичные дроби.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info bottom">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">ок. 1460–1505 гг.</div>
+                                    <div class="title">Жизнь Видмана</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_widman.html" class="scientist-link">Иоганн Видман</a></strong>
+                                    <p>Немецкий математик, преподаватель Лейпцигского университета. Первым опубликовал знаки «+» и «-».</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info top">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1489 год</div>
+                                    <div class="title">Знаки «+» и «-»</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_widman.html" class="scientist-link">Иоганн Видман</a></strong>
+                                    <p>Публикует книгу «Быстрый и приятный счёт для всех торговцев», где первым систематически использует современные знаки плюса и минуса.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info bottom">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1575–1660 гг.</div>
+                                    <div class="title">Жизнь Отреда</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_otred.html" class="scientist-link">Уильям Отред</a></strong>
+                                    <p>Английский математик и священник. Создатель логарифмической линейки и автор многих математических символов.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info top">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1631 год</div>
+                                    <div class="title">Умножение и деление</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_otred.html" class="scientist-link">Уильям Отред</a></strong>
+                                    <p>В книге Clavis Mathematica вводит в употребление косой крестик (×) для умножения и косую черту (/) для деления.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info bottom">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1657 год</div>
+                                    <div class="title">Обозначение угла</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_otred.html" class="scientist-link">Уильям Отред</a></strong>
+                                    <p>Вводит обозначение угла, которое используется математиками до сих пор.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info top">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">Конец XVII в.</div>
+                                    <div class="title">Умножение точкой</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong>Готфрид Лейбниц</strong>
+                                    <p>Предложил заменить крестик умножения на точку, чтобы не путать знак умножения с переменной x.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-tick"></div>
+                            <div class="event-info bottom">
+                                <div class="event-card" onclick="toggleTooltip(this, event)">
+                                    <div class="date">1906–1993 гг.</div>
+                                    <div class="title">Жизнь Юшкевича</div>
+                                </div>
+                                <div class="event-tooltip">
+                                    <strong><a href="bio_ushkevich.html" class="scientist-link">Адольф Павлович Юшкевич</a></strong>
+                                    <p>Крупнейший советский историк математики. Описал популярную версию происхождения знака «+» и внес огромный вклад в изучение истории науки.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> 
+                    <div class="timeline-spacer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-nav">
+        <button class="timeline-btn" id="btnLeft" aria-label="Назад">←</button>
+        <button class="timeline-btn" id="btnRight" aria-label="Вперед">→</button>
+    </div>
+
+    <script>
+        const scrollContainer = document.getElementById('timelineScroll');
+        const btnLeft = document.getElementById('btnLeft');
+        const btnRight = document.getElementById('btnRight');
+
+        const scrollStep = 250; 
+
+        btnLeft.addEventListener('click', () => {
+            scrollContainer.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+        });
+
+        btnRight.addEventListener('click', () => {
+            const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+            const currentScroll = scrollContainer.scrollLeft;
+            
+            if (maxScroll - currentScroll < scrollStep) {
+                scrollContainer.scrollTo({ left: maxScroll, behavior: 'smooth' });
+            } else {
+                scrollContainer.scrollBy({ left: scrollStep, behavior: 'smooth' });
+            }
+        });
+
+        function toggleTooltip(card, event) {
+            event.stopPropagation(); 
+            
+            const infoBlock = card.parentElement;
+            const tooltip = infoBlock.querySelector('.event-tooltip');
+            const isActive = card.classList.contains('active');
+
+            document.querySelectorAll('.event-card').forEach(c => {
+                c.classList.remove('active');
+                c.parentElement.querySelector('.event-tooltip').style.display = 'none';
+            });
+
+            if (!isActive) {
+                card.classList.add('active');
+                tooltip.style.display = 'block';
+            }
+        }
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.event-card').forEach(c => {
+                c.classList.remove('active');
+                c.parentElement.querySelector('.event-tooltip').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

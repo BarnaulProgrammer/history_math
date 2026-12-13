@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Знак Минус - История математики</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { 
+    width: 260px; 
+    background-color: #b22222; 
+    border-top-right-radius: 40px; 
+    border-bottom-right-radius: 40px; 
+    padding: 30px 20px; 
+    box-sizing: border-box; 
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5); 
+    flex-shrink: 0; 
+    position: sticky; 
+    top: 0; 
+    height: 100vh; 
+    overflow-y: auto;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar h3 { 
+    font-size: 22px; 
+    margin-top: 0; 
+    border-bottom: 2px solid #ffffff; 
+    padding-bottom: 10px; 
+    color: #ffffff; 
+}
+
+.sidebar a { 
+    display: block; 
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 18px; 
+    margin-bottom: 15px; 
+    padding: 8px; 
+    border: 1px solid transparent; 
+    line-height: 1.2; 
+    transition: background-color 0.2s, border-color 0.2s; 
+    border-radius: 10px; 
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar a:hover { 
+    background-color: rgba(255, 255, 255, 0.2); 
+    border: 1px solid #ffffff; 
+}
+
+.sidebar .home-link { 
+    font-weight: bold; 
+    margin-bottom: 30px; 
+    text-decoration: underline; 
+}
+
+.sidebar a.active { 
+    color: #cccccc; 
+    pointer-events: none; 
+    cursor: default; 
+    background-color: rgba(0, 0, 0, 0.2); 
+    border: 1px solid transparent; 
+}
+        
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; color: #ffcc00; }
+        .text-container { background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 30px; font-size: 20px; line-height: 1.7; }
+        .text-container p { margin-bottom: 15px; }
+
+        /* --- СТИЛЬ ССЫЛОК --- */
+        .scientist-link { color: #ffcc00; text-decoration: none; font-weight: bold; border-bottom: 1px dashed #ffcc00; cursor: help; position: relative; display: inline-block; }
+        .scientist-link:hover { color: #ffffff; border-bottom: 1px solid #ffffff; }
+        
+        /* Карточка по умолчанию (сверху) */
+        .scientist-popup { display: none; position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); width: 260px; background-color: #222; border: 2px solid #b22222; border-radius: 10px; padding: 15px; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,0.8); text-align: left; color: #fff; font-size: 15px; line-height: 1.4; font-weight: normal; }
+        
+        /* НОВЫЙ КЛАСС: Карточка снизу */
+        .scientist-link.bottom-popup .scientist-popup { bottom: auto; top: 120%; }
+        
+        .scientist-link:hover .scientist-popup { display: block; }
+        .scientist-popup img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; border: 1px solid #555; display: block; }
+
+        @media (max-width: 768px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } .content { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html" class="active">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <a href="concepts_signs.html" class="back-btn">← Назад к знакам</a>
+        <h1>Знак «Минус» (-)</h1>
+        <div class="text-container">
+            <p>Знак «-» появился в одно время и схожим образом со знаком «+». Изначально писали «a minus b». Позже стали писать только букву «m» (от лат. minus). Затем букву убрали, а черта осталась, и уже знак «-» применяется в трудах 
+                <!-- Добавлен bottom-popup -->
+                <a href="bio_widman.html" class="scientist-link bottom-popup">
+                    Иоганна Видмана
+                    <span class="scientist-popup">
+                        <img src="widman.jpg" alt="Видман" onerror="this.style.display='none'">
+                        <strong>Иоганн Видман</strong><br>
+                        Немецкий математик (ок. 1460 – ок. 1505). Получил известность тем, что первым употребил и опубликовал современные знаки плюса и минуса...
+                    </span>
+                </a>.
+            </p>
+            <p>Также существует теория о том, что «-» применялся торговцами, которые таким образом обозначали убыль (недостачу) товара.</p>
+            <p>В жругих культурах система вычитания мало чем отличалась от системы сложения.</p>
+        </div>
+    </div>
+</body>
+</html>

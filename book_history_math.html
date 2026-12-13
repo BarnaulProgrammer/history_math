@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История математики (в трёх томах) - Список литературы</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        .book-container { display: flex; background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 30px; gap: 30px; align-items: flex-start; }
+        .book-photo { width: 300px; border-radius: 15px; border: 3px solid #b22222; background-color: #555; flex-shrink: 0; }
+        .book-text h1 { margin-top: 0; color: #ffcc00; font-size: 32px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; margin-bottom: 20px; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .book-text p { font-size: 20px; line-height: 1.7; margin-bottom: 15px; }
+        .book-text ul { font-size: 20px; line-height: 1.7; margin-left: 20px; margin-bottom: 15px; }
+        .book-text li { margin-bottom: 8px; }
+        .author-info { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); }
+        
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .book-container { flex-direction: column; align-items: center; } 
+            .book-photo { width: 100%; max-width: 300px; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html" class="active">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <a href="bibliography.html" class="back-btn">← Назад к списку литературы</a>
+        <div class="book-container">
+            <img src="history_math_cover.jpg" alt="Обложка трёхтомника «История математики»" class="book-photo" onerror="this.style.display='none'">
+            <div class="book-text">
+                <h1>История математики (в трёх томах, 1970–1972)</h1>
+                
+                <p><strong>Это коллективный фундаментальный труд</strong> Института истории естествознания и техники АН СССР. Трёхтомник охватывает развитие математики от древнейших времён до XVIII века.</p>
+                
+                <p><strong>Том 1. «С древнейших времён до начала Нового времени»</strong> — математика Египта и Вавилона, Греции и эллинистических стран, затем средневековье и Возрождение до конца XVI века. Отдельное и большое внимание уделено математике средневекового Востока.</p>
+                
+                <p><strong>Том 2. «Математика XVII столетия»</strong> — эпоха научной революции: вслед за общей характеристикой времени разбирается развитие арифметики, алгебры, теории чисел, теории вероятностей, геометрии и математического анализа.</p>
+                
+                <p><strong>Том 3. «Математика XVIII столетия»</strong> — век «прикладного размаха» идей революции XVII века: анализ, дифференциальные уравнения, вариационное исчисление и так далее, с опорой на три прославленные академии — Парижскую, Петербургскую и Берлинскую.</p>
+                
+                <p>Адресована книга студентам университетов и педвузов, преподавателям математики и физики и «большому кругу любителей математики и её истории» — то есть академически строгая, но написанная живым языком, без обязательной подготовки.</p>
+                
+                <div class="author-info">
+                    <p><strong>Об издании</strong></p>
+                    <p>Трёхтомник подготовлен коллективом авторов Института истории естествознания и техники АН СССР. Издание выходило в 1970–1972 годах и до сих пор остаётся одним из самых полных и авторитетных трудов по истории математики на русском языке.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чёрное и синее сукно - Исторические задачи</title>
+    <style>
+        body { font-family: 'Arial', 'Helvetica', sans-serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+        
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; color: #ffcc00; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        
+        .task-container { background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 30px; font-size: 20px; line-height: 1.7; }
+        
+        .task-source { font-size: 16px; color: #cccccc; font-style: italic; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        
+        .task-question { font-size: 22px; margin-bottom: 25px; }
+        .task-question p { margin-bottom: 10px; }
+        
+        .solve-btn {
+            display: inline-block;
+            background-color: #b22222;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 20px;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            margin-bottom: 20px;
+        }
+        .solve-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        .solution-box {
+            display: none;
+            background-color: rgba(178, 34, 34, 0.2);
+            border: 2px solid #b22222;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        .solution-box.visible {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .solution-box h2 {
+            color: #ffcc00;
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .solution-box p { margin-bottom: 15px; }
+        .solution-box .answer { font-weight: bold; color: #ffcc00; font-size: 22px; }
+        .solution-box .note { font-style: italic; color: #cccccc; font-size: 18px; margin-top: 20px; }
+
+        /* --- Стили для красивых дробей --- */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.9em;
+            line-height: 1.1;
+            margin: 0 4px;
+            position: relative;
+            top: -0.1em;
+        }
+        .frac .num {
+            display: block;
+            padding: 0 4px;
+            border-bottom: 2px solid #ffffff;
+        }
+        .frac .den {
+            display: block;
+            padding: 0 4px;
+        }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html" class="active">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <a href="historical_tasks.html" class="back-btn">← Назад к задачам</a>
+        <h1>Чёрное и синее сукно</h1>
+        
+        <div class="task-container">
+            <div class="task-source">Из рассказа А. П. Чехова «Репетитор»</div>
+            
+            <div class="task-question">
+                Купец купил 138 аршин чёрного и синего сукна за 540 р. Спрашивается, сколько аршин купил он того и другого, если синее стоило 5 р. за аршин, а чёрное — 3 р.
+            </div>
+            
+            <button class="solve-btn" id="solveBtn">Показать решение</button>
+            
+            <div class="solution-box" id="solutionBox">
+                <h2>Решение</h2>
+                <p>Пусть купец купил <strong>x</strong> аршин синего сукна. Тогда чёрного сукна он купил <strong>138 − x</strong> аршин.</p>
+                <p>Синее сукно стоило 5 р. за аршин, значит, за него заплатили <strong>5x</strong> рублей. Чёрное стоило 3 р. за аршин, значит, за него заплатили <strong>3 · (138 − x)</strong> рублей.</p>
+                <p>Всего купец заплатил 540 рублей. Получаем уравнение:</p>
+                <p style="text-align: center; font-size: 22px;">5x + 3 · (138 − x) = 540</p>
+                <p>Раскроем скобки:</p>
+                <p style="text-align: center; font-size: 22px;">5x + 414 − 3x = 540</p>
+                <p style="text-align: center; font-size: 22px;">2x + 414 = 540</p>
+                <p style="text-align: center; font-size: 22px;">2x = 540 − 414</p>
+                <p style="text-align: center; font-size: 22px;">2x = 126</p>
+                <p style="text-align: center; font-size: 22px;">x = 63</p>
+                <p>Значит, синего сукна куплено 63 аршина. Тогда чёрного:</p>
+                <p style="text-align: center; font-size: 22px;">138 − 63 = 75 аршин</p>
+                <p class="answer">Ответ: купец купил 63 аршина синего сукна и 75 аршин чёрного сукна.</p>
+                <p class="note">Проверка: синее сукно стоило 63 · 5 = 315 р., чёрное — 75 · 3 = 225 р. В сумме: 315 + 225 = 540 р. Всё сходится.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const solveBtn = document.getElementById('solveBtn');
+        const solutionBox = document.getElementById('solutionBox');
+
+        solveBtn.addEventListener('click', () => {
+            solutionBox.classList.toggle('visible');
+            if (solutionBox.classList.contains('visible')) {
+                solveBtn.textContent = 'Скрыть решение';
+            } else {
+                solveBtn.textContent = 'Показать решение';
+            }
+        });
+    </script>
+</body>
+</html>

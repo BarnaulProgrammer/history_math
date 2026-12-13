@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Малыгин - Элементы историзма в преподавании математики</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { 
+    width: 260px; 
+    background-color: #b22222; 
+    border-top-right-radius: 40px; 
+    border-bottom-right-radius: 40px; 
+    padding: 30px 20px; 
+    box-sizing: border-box; 
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5); 
+    flex-shrink: 0; 
+    position: sticky; 
+    top: 0; 
+    height: 100vh; 
+    overflow-y: auto;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar h3 { 
+    font-size: 22px; 
+    margin-top: 0; 
+    border-bottom: 2px solid #ffffff; 
+    padding-bottom: 10px; 
+    color: #ffffff; 
+}
+
+.sidebar a { 
+    display: block; 
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 18px; 
+    margin-bottom: 15px; 
+    padding: 8px; 
+    border: 1px solid transparent; 
+    line-height: 1.2; 
+    transition: background-color 0.2s, border-color 0.2s; 
+    border-radius: 10px; 
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.sidebar a:hover { 
+    background-color: rgba(255, 255, 255, 0.2); 
+    border: 1px solid #ffffff; 
+}
+
+.sidebar .home-link { 
+    font-weight: bold; 
+    margin-bottom: 30px; 
+    text-decoration: underline; 
+}
+
+.sidebar a.active { 
+    color: #cccccc; 
+    pointer-events: none; 
+    cursor: default; 
+    background-color: rgba(0, 0, 0, 0.2); 
+    border: 1px solid transparent; 
+}
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        .book-container { display: flex; background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 30px; gap: 30px; align-items: flex-start; }
+        .book-photo { width: 300px; border-radius: 15px; border: 3px solid #b22222; background-color: #555; flex-shrink: 0; }
+        .book-text h1 { margin-top: 0; color: #ffcc00; font-size: 32px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; margin-bottom: 20px; }
+        .book-text p { font-size: 20px; line-height: 1.7; margin-bottom: 15px; }
+        .book-text ul { font-size: 20px; line-height: 1.7; margin-left: 20px; margin-bottom: 15px; }
+        .book-text li { margin-bottom: 8px; }
+        .author-info { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); }
+        
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .book-container { flex-direction: column; align-items: center; } 
+            .book-photo { width: 100%; max-width: 300px; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html">История математических понятий</a>
+        <a href="bibliography.html" class="active">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    <div class="content">
+        <a href="bibliography.html" class="back-btn">← Назад к списку литературы</a>
+        <div class="book-container">
+            <img src="malygin_cover.jpg" alt="Обложка книги Малыгина" class="book-photo" onerror="this.style.display='none'">
+            <div class="book-text">
+                <h1>Элементы историзма в преподавании математики в средней школе</h1>
+                
+                <p><strong>Это пособие для учителей</strong> — изложение личного опыта Константина Андреевича Малыгина, который сам называет себя «рядовым учителем, интересующимся этими вопросами».</p>
+                
+                <p>Книга построена очень практично и состоит из двух разделов.</p>
+                
+                <p><strong>Первый раздел — исторический материал на уроках.</strong> Он разложен по классам и темам: пятый класс — арифметика; шестой — арифметика, алгебра, геометрия; седьмой и восьмой — алгебра. К каждой теме привязаны короткие «беседы» и исторические задачи с пояснениями, причём из содержания беседы сразу понятно, на каком уроке её уместно провести. Это, по сути, готовые дидактические вставки, которые можно брать и использовать.</p>
+                
+                <p><strong>Второй раздел — внеклассная работа.</strong> Здесь собраны материалы для факультативов, математических вечеров и докладов учеников:</p>
+                <ul>
+                    <li>обозначение чисел у разных народов и различные системы счисления;</li>
+                    <li>старинные приёмы счёта: умножение «решёткой», разные способы деления, задачи о наименьшем числе гирь;</li>
+                    <li>истории великих математиков: П. Л. Чебышев, С. В. Ковалевская, А. Н. Крылов, М. В. Остроградский, А. А. Марков, И. М. Виноградов, Л. С. Понтрягин, Н. И. Лобачевский, Диофант, Карл Гаусс, Якоб Штейнер, Исаак Ньютон;</li>
+                    <li>сюжетные темы для кружков: пифагоровы числа, проблема Гольдбаха и простые числа, счётные машины, вопрос о том, с какой точностью извлекали квадратный корень в прошлом.</li>
+                </ul>
+                
+                <div class="author-info">
+                    <p><strong>Об авторе</strong></p>
+                    <p>Константин Андреевич Малыгин (17.08.1916–01.11.2003) — педагог, математик, кандидат педагогических наук, доцент, кандидат педагогических наук.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История математических понятий</title>
+    <style>
+        body { 
+            font-family: 'Arial', 'Helvetica', sans-serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; 
+            background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; 
+        }
+        
+        /* Прикрепленное меню */
+        .sidebar { 
+            width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; 
+            padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; 
+            position: sticky; top: 0; height: 100vh; overflow-y: auto;
+        }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        .description { font-size: 20px; line-height: 1.6; margin-top: 20px; margin-bottom: 50px; }
+
+        /* --- Сетка для кнопок --- */
+        .concepts-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap; 
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Кнопки (стиль как в главном меню) --- */
+        .menu-block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 250px;
+            height: 250px;
+            border-radius: 25px; 
+            text-decoration: none;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-size: 22px;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            line-height: 1.3;
+            
+            /* Полупрозрачный тёмный фон, белый контур и лёгкая подсветка */
+            background-color: rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+            
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        /* При наведении: кнопка становится белой, текст — чёрным */
+        .menu-block:hover {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+            text-shadow: none;
+        }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .menu-block { width: 100%; max-width: 300px; height: 150px; }
+            .concepts-grid { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html" class="active">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    
+    <div class="content">
+        <h1>История математических понятий</h1>
+        <div class="description">
+            <p>Выберите раздел, чтобы узнать, как появились привычные для нас математические знаки, фигуры и числа.</p>
+        </div>
+
+        <!-- Кнопки разделов -->
+        <div class="concepts-grid">
+            
+            <a href="concepts_signs.html" class="menu-block">
+                Знаки
+            </a>
+
+            <a href="concepts_shapes.html" class="menu-block">
+                Геометрические<br>фигуры
+            </a>
+
+            <a href="concepts_fractions.html" class="menu-block">
+                Дроби
+            </a>
+
+        </div>
+    </div>
+</body>
+</html>

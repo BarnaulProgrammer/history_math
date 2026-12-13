@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Геометрические фигуры - История математических понятий</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; display: flex; min-height: 100vh; color: #ffffff; background-image: url('background.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; background-color: #333333; }
+        .sidebar { width: 260px; background-color: #b22222; border-top-right-radius: 40px; border-bottom-right-radius: 40px; padding: 30px 20px; box-sizing: border-box; box-shadow: 5px 0 15px rgba(0,0,0,0.5); flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar h3 { font-size: 22px; margin-top: 0; border-bottom: 2px solid #ffffff; padding-bottom: 10px; color: #ffffff; }
+        .sidebar a { display: block; color: #ffffff; text-decoration: none; font-size: 18px; margin-bottom: 15px; padding: 8px; border: 1px solid transparent; line-height: 1.2; transition: background-color 0.2s, border-color 0.2s; border-radius: 10px; font-family: 'Arial', 'Helvetica', sans-serif; }
+        .sidebar a:hover { background-color: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
+        .sidebar .home-link { font-weight: bold; margin-bottom: 30px; text-decoration: underline; }
+        .sidebar a.active { color: #cccccc; pointer-events: none; cursor: default; background-color: rgba(0, 0, 0, 0.2); border: 1px solid transparent; }
+        
+        .content { flex-grow: 1; padding: 40px 60px; max-width: 1000px; box-sizing: border-box; }
+        .back-btn { display: inline-block; background-color: #b22222; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; margin-bottom: 30px; border: 2px solid #ffffff; transition: background-color 0.2s, color 0.2s; }
+        .back-btn:hover { background-color: #ffffff; color: #b22222; }
+        
+        h1 { font-size: 32px; border-bottom: 4px solid #ffffff; padding-bottom: 10px; margin-top: 0; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif; }
+        
+        .shapes-grid { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+        .shape-card { display: flex; align-items: center; background-color: rgba(0, 0, 0, 0.6); border: 2px solid #ffffff; border-radius: 20px; padding: 20px; text-decoration: none; color: #ffffff; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; gap: 25px; }
+        .shape-card:hover { transform: translateY(-5px); background-color: rgba(178, 34, 34, 0.8); border-color: #ffcc00; }
+        
+        .shape-info { display: flex; flex-direction: column; }
+        .shape-info h2 { margin: 0 0 10px 0; font-size: 26px; color: #ffcc00; }
+        .preview-text { font-size: 18px; line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+
+        .shape-icon-box { width: 120px; height: 120px; display: flex; justify-content: center; align-items: center; background-color: rgba(255, 255, 255, 0.1); border: 2px solid #b22222; border-radius: 15px; flex-shrink: 0; }
+
+        .icon-point { width: 20px; height: 20px; background-color: #ffffff; border-radius: 50%; }
+        .icon-line { width: 90px; height: 4px; background-color: #ffffff; border-radius: 2px; }
+        .icon-segment { position: relative; width: 80px; height: 4px; background-color: #ffffff; border-radius: 2px; }
+        .icon-segment::before, .icon-segment::after { content: ''; position: absolute; top: 50%; width: 16px; height: 16px; background-color: #ffffff; border-radius: 50%; transform: translateY(-50%); }
+        .icon-segment::before { left: -8px; }
+        .icon-segment::after { right: -8px; }
+
+        .icon-svg-angle { width: 80px; height: 70px; }
+        .icon-svg-angle line { stroke: #ffffff; stroke-width: 5; stroke-linecap: round; }
+
+        .icon-svg-triangle { width: 80px; height: 75px; }
+        .icon-svg-triangle polygon { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linejoin: round; }
+
+        .icon-square { width: 75px; height: 75px; border: 4px solid #ffffff; }
+
+        @media (max-width: 768px) { 
+            body { flex-direction: column; } 
+            .sidebar { width: 100%; height: auto; position: relative; border-top-right-radius: 0; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; } 
+            .content { padding: 20px; } 
+            .shape-card { flex-direction: column; text-align: center; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="home-link">← На главную</a>
+        <a href="timeline.html">Лента времени</a>
+        <a href="scientists.html">Известные учёные - математики</a>
+        <a href="concepts.html" class="active">История математических понятий</a>
+        <a href="bibliography.html">Список литературы</a>
+        <a href="historical_tasks.html">Исторические задачи</a>
+    </div>
+    
+    <div class="content">
+        <a href="concepts.html" class="back-btn">← Назад к понятиям</a>
+        <h1>Геометрические фигуры</h1>
+        
+        <div class="shapes-grid">
+            <a href="shape_point.html" class="shape-card">
+                <div class="shape-icon-box"><div class="icon-point"></div></div>
+                <div class="shape-info">
+                    <h2>Точка</h2>
+                    <p class="preview-text">Всё началось с повседневной жизни. Древние люди замечали: если быстро коснуться поверхности стилусом или пальцем, остаётся след — точка. Кульминацией стал труд Евклида «Начала» (III век до н. э.), где он дал лаконичное определение: «Точка есть то, что не имеет частей»...</p>
+                </div>
+            </a>
+
+            <a href="shape_line.html" class="shape-card">
+                <div class="shape-icon-box"><div class="icon-line"></div></div>
+                <div class="shape-info">
+                    <h2>Прямая</h2>
+                    <p class="preview-text">Геометрия зародилась из насущных потребностей людей. В Древнем Египте разливы Нила смывали границы участков, нужны были измерения. Люди замечали в природе линии: натянутая верёвка, след от удара молотка. Само слово «линия» восходит к латинскому limum — «лён», «льняная нить»...</p>
+                </div>
+            </a>
+            
+            <a href="shape_segment.html" class="shape-card">
+                <div class="shape-icon-box"><div class="icon-segment"></div></div>
+                <div class="shape-info">
+                    <h2>Отрезок</h2>
+                    <p class="preview-text">Идея «ограниченной части линии» возникла задолго до появления строгих определений — из практических нужд. Землемеры в Древнем Египте и Вавилоне постоянно работали с расстояниями и границами участков. В «Началах» Евклида есть определение: «Концы линии — точки»...</p>
+                </div>
+            </a>
+
+            <a href="shape_angle.html" class="shape-card">
+                <div class="shape-icon-box">
+                    <svg class="icon-svg-angle" viewBox="0 0 100 100">
+                        <line x1="10" y1="80" x2="90" y2="80" />
+                        <line x1="10" y1="80" x2="80" y2="20" />
+                    </svg>
+                </div>
+                <div class="shape-info">
+                    <h2>Угол</h2>
+                    <p class="preview-text">Ещё до формальной математики люди интуитивно использовали идею угла. При возведении зданий и прокладке дорог важно было делать прямые углы. Вавилоняне сыграли ключевую роль в количественном описании углов: они стали делить круг на 360 градусов, каждый градус — на 60 минут...</p>
+                </div>
+            </a>
+
+            <a href="shape_triangle.html" class="shape-card">
+                <div class="shape-icon-box">
+                    <svg class="icon-svg-triangle" viewBox="0 0 100 100">
+                        <polygon points="50,10 10,90 90,90" />
+                    </svg>
+                </div>
+                <div class="shape-info">
+                    <h2>Треугольник</h2>
+                    <p class="preview-text">Самые ранние свидетельства мы находим в древних культурах. В египетских папирусах возрастом более 4000 лет встречаются изображения треугольников. Один из ярких примеров — «египетский треугольник» с соотношением сторон 3:4:5. С его помощью строили прямой угол на местности...</p>
+                </div>
+            </a>
+
+            <a href="shape_quadrilaterals.html" class="shape-card">
+                <div class="shape-icon-box"><div class="icon-square"></div></div>
+                <div class="shape-info">
+                    <h2>Четырёхугольники</h2>
+                    <p class="preview-text">В древних египетских и вавилонских документах встречаются квадраты, прямоугольники и трапеции. Термин «параллелограмм» был введен Евклидом. Слово «ромб» греческое, означало вращающееся тело, веретено. «Трапеция» — слово греческое, означавшее «столик»...</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
